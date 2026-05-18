@@ -1,0 +1,79 @@
+@prefix : <http://www.di.uminho.pt/rpcw2026/A100835#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.di.uminho.pt/rpcw2026/A100835> .
+
+<http://www.di.uminho.pt/rpcw2026/A100835> rdf:type owl:Ontology .
+
+### -----------------------------------------------------------
+### Classes
+### -----------------------------------------------------------
+
+:Game rdf:type owl:Class .
+:Designer rdf:type owl:Class .
+:Publisher rdf:type owl:Class .
+:Mechanic rdf:type owl:Class .
+:Award rdf:type owl:Class .
+
+### -----------------------------------------------------------
+### Object Properties (Relações)
+### -----------------------------------------------------------
+
+:hasDesigner rdf:type owl:ObjectProperty ;
+             owl:inverseOf :designedGame .
+
+:designedGame rdf:type owl:ObjectProperty ;
+              rdfs:domain :Designer ;
+              rdfs:range :Game .
+
+:hasPublisher rdf:type owl:ObjectProperty ;
+              owl:inverseOf :publishedGame .
+
+:publishedGame rdf:type owl:ObjectProperty ;
+               rdfs:domain :Publisher ;
+               rdfs:range :Game .
+
+:hasMechanic rdf:type owl:ObjectProperty ;
+             owl:inverseOf :usedInGame .
+
+:usedInGame rdf:type owl:ObjectProperty ;
+            rdfs:domain :Mechanic ;
+            rdfs:range :Game .
+
+:wonAward rdf:type owl:ObjectProperty ;
+          owl:inverseOf :wonByGame .
+
+:wonByGame rdf:type owl:ObjectProperty ;
+           rdfs:domain :Award ;
+           rdfs:range :Game .
+
+### -----------------------------------------------------------
+### Data Properties (Atributos)
+### -----------------------------------------------------------
+
+:name rdf:type owl:DatatypeProperty ;
+      rdfs:range xsd:string .
+
+:category rdf:type owl:DatatypeProperty ;
+          rdfs:range xsd:string .
+
+:minPlayers rdf:type owl:DatatypeProperty ;
+            rdfs:range xsd:integer .
+
+:maxPlayers rdf:type owl:DatatypeProperty ;
+            rdfs:range xsd:integer .
+
+:playingTimeMinutes rdf:type owl:DatatypeProperty ;
+                    rdfs:range xsd:integer .
+
+:descriptionEN rdf:type owl:DatatypeProperty ;
+               rdfs:range xsd:string .
+
+:country rdf:type owl:DatatypeProperty ;
+         rdfs:range xsd:string .
+
+:year rdf:type owl:DatatypeProperty ;
+      rdfs:range xsd:integer .

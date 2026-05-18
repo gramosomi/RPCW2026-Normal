@@ -1,0 +1,629 @@
+@prefix : <http://www.di.uminho.pt/rpcw2026/A100835#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.di.uminho.pt/rpcw2026/A100835> .
+
+<http://www.di.uminho.pt/rpcw2026/A100835> rdf:type owl:Ontology .
+
+### Classes
+:Game rdf:type owl:Class .
+:Designer rdf:type owl:Class .
+:Publisher rdf:type owl:Class .
+:Mechanic rdf:type owl:Class .
+:Award rdf:type owl:Class .
+
+### Object Properties
+:hasDesigner rdf:type owl:ObjectProperty ; owl:inverseOf :designedGame .
+:designedGame rdf:type owl:ObjectProperty .
+:hasPublisher rdf:type owl:ObjectProperty ; owl:inverseOf :publishedGame .
+:publishedGame rdf:type owl:ObjectProperty .
+:hasMechanic rdf:type owl:ObjectProperty ; owl:inverseOf :usedInGame .
+:usedInGame rdf:type owl:ObjectProperty .
+:wonAward rdf:type owl:ObjectProperty ; owl:inverseOf :wonByGame .
+:wonByGame rdf:type owl:ObjectProperty .
+
+### Data Properties
+:name rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:category rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:minPlayers rdf:type owl:DatatypeProperty ; rdfs:range xsd:integer .
+:maxPlayers rdf:type owl:DatatypeProperty ; rdfs:range xsd:integer .
+:playingTimeMinutes rdf:type owl:DatatypeProperty ; rdfs:range xsd:integer .
+:descriptionEN rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:country rdf:type owl:DatatypeProperty ; rdfs:range xsd:string .
+:year rdf:type owl:DatatypeProperty ; rdfs:range xsd:integer .
+
+### Individuals
+
+:catan rdf:type owl:NamedIndividual , :Game ;
+    :name "Catan" ;
+    :category "Family" ;
+    :minPlayers 3 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 120 ;
+    :descriptionEN "Players take on the roles of settlers, each attempting to build and develop holdings while trading and acquiring resources." .
+
+:ticket-to-ride rdf:type owl:NamedIndividual , :Game ;
+    :name "Ticket to Ride" ;
+    :category "Family" ;
+    :minPlayers 2 ;
+    :maxPlayers 5 ;
+    :playingTimeMinutes 60 ;
+    :descriptionEN "Players collect cards of various types of train cars they then use to claim railway routes in North America." .
+
+:scythe rdf:type owl:NamedIndividual , :Game ;
+    :name "Scythe" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 5 ;
+    :playingTimeMinutes 115 ;
+    :descriptionEN "An engine-building, asymmetric, competitive board game set in an alternate-history 1920s period." .
+
+:terraforming-mars rdf:type owl:NamedIndividual , :Game ;
+    :name "Terraforming Mars" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 5 ;
+    :playingTimeMinutes 120 ;
+    :descriptionEN "Players control corporations and buy and play cards to terraform the planet Mars." .
+
+:azul rdf:type owl:NamedIndividual , :Game ;
+    :name "Azul" ;
+    :category "Family" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 45 ;
+    :descriptionEN "Players take turns drafting colored tiles from suppliers to their player board to score points." .
+
+:gloomhaven rdf:type owl:NamedIndividual , :Game ;
+    :name "Gloomhaven" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 120 ;
+    :descriptionEN "A cooperative game of tactical combat in a unique, evolving fantasy world." .
+
+:carcassonne rdf:type owl:NamedIndividual , :Game ;
+    :name "Carcassonne" ;
+    :category "Family" ;
+    :minPlayers 2 ;
+    :maxPlayers 5 ;
+    :playingTimeMinutes 45 ;
+    :descriptionEN "Players draw and place a tile with a piece of southern French landscape on it." .
+
+:pandemic rdf:type owl:NamedIndividual , :Game ;
+    :name "Pandemic" ;
+    :category "Family" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 45 ;
+    :descriptionEN "Your team of experts must prevent the world from succumbing to a viral pandemic." .
+
+:wingspan rdf:type owl:NamedIndividual , :Game ;
+    :name "Wingspan" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 5 ;
+    :playingTimeMinutes 70 ;
+    :descriptionEN "Attract a beautiful and diverse collection of birds to your wildlife preserve." .
+
+:codenames rdf:type owl:NamedIndividual , :Game ;
+    :name "Codenames" ;
+    :category "Party" ;
+    :minPlayers 2 ;
+    :maxPlayers 8 ;
+    :playingTimeMinutes 15 ;
+    :descriptionEN "Give your team clever one-word clues to help them spot their agents in the field." .
+
+:7-wonders rdf:type owl:NamedIndividual , :Game ;
+    :name "7 Wonders" ;
+    :category "Strategy" ;
+    :minPlayers 2 ;
+    :maxPlayers 7 ;
+    :playingTimeMinutes 30 ;
+    :descriptionEN "Draft cards to develop your ancient civilization and build its Wonder of the World." .
+
+:splendor rdf:type owl:NamedIndividual , :Game ;
+    :name "Splendor" ;
+    :category "Family" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 30 ;
+    :descriptionEN "Renaissance merchants race to grab gems, acquire property, and please nobility." .
+
+:root rdf:type owl:NamedIndividual , :Game ;
+    :name "Root" ;
+    :category "Strategy" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 90 ;
+    :descriptionEN "A game of woodland might and right, with highly asymmetric factions." .
+
+:everdell rdf:type owl:NamedIndividual , :Game ;
+    :name "Everdell" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 80 ;
+    :descriptionEN "A game of dynamic tableau building and worker placement in a charming forest." .
+
+:brass-birmingham rdf:type owl:NamedIndividual , :Game ;
+    :name "Brass: Birmingham" ;
+    :category "Strategy" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 120 ;
+    :descriptionEN "Build networks, grow industries, and navigate the world of the Industrial Revolution." .
+
+:castles-of-burgundy rdf:type owl:NamedIndividual , :Game ;
+    :name "The Castles of Burgundy" ;
+    :category "Strategy" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 90 ;
+    :descriptionEN "Plan, trade, and build your Burgundian estate to prosperity and prominence." .
+
+:cascadia rdf:type owl:NamedIndividual , :Game ;
+    :name "Cascadia" ;
+    :category "Family" ;
+    :minPlayers 1 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 45 ;
+    :descriptionEN "Create the most harmonious ecosystem as you draft habitats and wildlife." .
+
+:blood-rage rdf:type owl:NamedIndividual , :Game ;
+    :name "Blood Rage" ;
+    :category "Strategy" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 90 ;
+    :descriptionEN "Ragnar\u00f6k has come! Draft cards, lead your Viking clan to glory, and die in battle." .
+
+:ark-nova rdf:type owl:NamedIndividual , :Game ;
+    :name "Ark Nova" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 150 ;
+    :descriptionEN "Plan and design a modern, scientifically managed zoo to support conservation projects." .
+
+:spirit-island rdf:type owl:NamedIndividual , :Game ;
+    :name "Spirit Island" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 120 ;
+    :descriptionEN "Island Spirits join forces to defend their home from colonizing Invaders." .
+
+:dune-imperium rdf:type owl:NamedIndividual , :Game ;
+    :name "Dune: Imperium" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 120 ;
+    :descriptionEN "Influence, intrigue, and combat in the universe of Dune using deck-building and worker placement." .
+
+:lost-ruins-of-arnak rdf:type owl:NamedIndividual , :Game ;
+    :name "Lost Ruins of Arnak" ;
+    :category "Strategy" ;
+    :minPlayers 1 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 120 ;
+    :descriptionEN "Explore a mysterious island, discover artifacts, and face formidable guardians." .
+
+:dominion rdf:type owl:NamedIndividual , :Game ;
+    :name "Dominion" ;
+    :category "Strategy" ;
+    :minPlayers 2 ;
+    :maxPlayers 4 ;
+    :playingTimeMinutes 30 ;
+    :descriptionEN "Acquire lands, hire subjects, and build the ultimate deck to rule your kingdom." .
+
+:twilight-imperium-4 rdf:type owl:NamedIndividual , :Game ;
+    :name "Twilight Imperium: Fourth Edition" ;
+    :category "Strategy" ;
+    :minPlayers 3 ;
+    :maxPlayers 6 ;
+    :playingTimeMinutes 480 ;
+    :descriptionEN "Build an empire through trade, politics, and warfare in a galaxy-spanning space opera." .
+
+:patchwork rdf:type owl:NamedIndividual , :Game ;
+    :name "Patchwork" ;
+    :category "Family" ;
+    :minPlayers 2 ;
+    :maxPlayers 2 ;
+    :playingTimeMinutes 30 ;
+    :descriptionEN "Compete to build the most aesthetic (and high-scoring) patchwork quilt." .
+
+:king-of-tokyo rdf:type owl:NamedIndividual , :Game ;
+    :name "King of Tokyo" ;
+    :category "Party" ;
+    :minPlayers 2 ;
+    :maxPlayers 6 ;
+    :playingTimeMinutes 30 ;
+    :descriptionEN "Mutant monsters, gigantic robots, and fierce aliens battle for control of Tokyo." .
+
+:puerto-rico rdf:type owl:NamedIndividual , :Game ;
+    :name "Puerto Rico" ;
+    :category "Strategy" ;
+    :minPlayers 3 ;
+    :maxPlayers 5 ;
+    :playingTimeMinutes 150 ;
+    :descriptionEN "Ship goods, construct buildings, and choose roles to become the most prosperous in Puerto Rico." .
+
+:klaus-teuber rdf:type owl:NamedIndividual , :Designer ;
+    :name "Klaus Teuber" ;
+    :designedGame :catan .
+
+:alan-r-moon rdf:type owl:NamedIndividual , :Designer ;
+    :name "Alan R. Moon" ;
+    :designedGame :ticket-to-ride .
+
+:jamey-stegmaier rdf:type owl:NamedIndividual , :Designer ;
+    :name "Jamey Stegmaier" ;
+    :designedGame :scythe .
+
+:jacob-fryxelius rdf:type owl:NamedIndividual , :Designer ;
+    :name "Jacob Fryxelius" ;
+    :designedGame :terraforming-mars .
+
+:michael-kiesling rdf:type owl:NamedIndividual , :Designer ;
+    :name "Michael Kiesling" ;
+    :designedGame :azul .
+
+:isaac-childres rdf:type owl:NamedIndividual , :Designer ;
+    :name "Isaac Childres" ;
+    :designedGame :gloomhaven .
+
+:klaus-jurgen-wrede rdf:type owl:NamedIndividual , :Designer ;
+    :name "Klaus-J\u00fcrgen Wrede" ;
+    :designedGame :carcassonne .
+
+:matt-leacock rdf:type owl:NamedIndividual , :Designer ;
+    :name "Matt Leacock" ;
+    :designedGame :pandemic .
+
+:elizabeth-hargrave rdf:type owl:NamedIndividual , :Designer ;
+    :name "Elizabeth Hargrave" ;
+    :designedGame :wingspan .
+
+:vlaada-chvatil rdf:type owl:NamedIndividual , :Designer ;
+    :name "Vlaada Chv\u00e1til" ;
+    :designedGame :codenames .
+
+:antoine-bauza rdf:type owl:NamedIndividual , :Designer ;
+    :name "Antoine Bauza" ;
+    :designedGame :7-wonders .
+
+:marc-andre rdf:type owl:NamedIndividual , :Designer ;
+    :name "Marc Andr\u00e9" ;
+    :designedGame :splendor .
+
+:cole-wehrle rdf:type owl:NamedIndividual , :Designer ;
+    :name "Cole Wehrle" ;
+    :designedGame :root .
+
+:james-a-wilson rdf:type owl:NamedIndividual , :Designer ;
+    :name "James A. Wilson" ;
+    :designedGame :everdell .
+
+:martin-wallace rdf:type owl:NamedIndividual , :Designer ;
+    :name "Martin Wallace" ;
+    :designedGame :brass-birmingham .
+
+:stefan-feld rdf:type owl:NamedIndividual , :Designer ;
+    :name "Stefan Feld" ;
+    :designedGame :castles-of-burgundy .
+
+:randy-flynn rdf:type owl:NamedIndividual , :Designer ;
+    :name "Randy Flynn" ;
+    :designedGame :cascadia .
+
+:eric-m-lang rdf:type owl:NamedIndividual , :Designer ;
+    :name "Eric M. Lang" ;
+    :designedGame :blood-rage .
+
+:mathias-wigge rdf:type owl:NamedIndividual , :Designer ;
+    :name "Mathias Wigge" ;
+    :designedGame :ark-nova .
+
+:r-eric-reuss rdf:type owl:NamedIndividual , :Designer ;
+    :name "R. Eric Reuss" ;
+    :designedGame :spirit-island .
+
+:paul-dennen rdf:type owl:NamedIndividual , :Designer ;
+    :name "Paul Dennen" ;
+    :designedGame :dune-imperium .
+
+:min-elwen rdf:type owl:NamedIndividual , :Designer ;
+    :name "Min & Elwen" ;
+    :designedGame :lost-ruins-of-arnak .
+
+:donald-x-vaccarino rdf:type owl:NamedIndividual , :Designer ;
+    :name "Donald X. Vaccarino" ;
+    :designedGame :dominion .
+
+:christian-t-petersen rdf:type owl:NamedIndividual , :Designer ;
+    :name "Christian T. Petersen" ;
+    :designedGame :twilight-imperium-4 .
+
+:uwe-rosenberg rdf:type owl:NamedIndividual , :Designer ;
+    :name "Uwe Rosenberg" ;
+    :designedGame :patchwork .
+
+:richard-garfield rdf:type owl:NamedIndividual , :Designer ;
+    :name "Richard Garfield" ;
+    :designedGame :king-of-tokyo .
+
+:andreas-seyfarth rdf:type owl:NamedIndividual , :Designer ;
+    :name "Andreas Seyfarth" ;
+    :designedGame :puerto-rico .
+
+:kosmos rdf:type owl:NamedIndividual , :Publisher ;
+    :name "KOSMOS" ;
+    :country "Germany" ;
+    :publishedGame :catan .
+
+:days-of-wonder rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Days of Wonder" ;
+    :country "France" ;
+    :publishedGame :ticket-to-ride .
+
+:stonemaier-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Stonemaier Games" ;
+    :country "USA" ;
+    :publishedGame :scythe, :wingspan .
+
+:fryxgames rdf:type owl:NamedIndividual , :Publisher ;
+    :name "FryxGames" ;
+    :country "Sweden" ;
+    :publishedGame :terraforming-mars .
+
+:plan-b-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Plan B Games" ;
+    :country "Canada" ;
+    :publishedGame :azul .
+
+:cephalofair rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Cephalofair Games" ;
+    :country "USA" ;
+    :publishedGame :gloomhaven .
+
+:hans-im-gluck rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Hans im Gl\u00fcck" ;
+    :country "Germany" ;
+    :publishedGame :carcassonne .
+
+:z-man-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Z-Man Games" ;
+    :country "USA" ;
+    :publishedGame :pandemic .
+
+:czech-games-edition rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Czech Games Edition" ;
+    :country "Czech Republic" ;
+    :publishedGame :codenames, :lost-ruins-of-arnak .
+
+:repos-production rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Repos Production" ;
+    :country "Belgium" ;
+    :publishedGame :7-wonders .
+
+:space-cowboys rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Space Cowboys" ;
+    :country "France" ;
+    :publishedGame :splendor .
+
+:leder-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Leder Games" ;
+    :country "USA" ;
+    :publishedGame :root .
+
+:starling-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Starling Games" ;
+    :country "USA" ;
+    :publishedGame :everdell .
+
+:roxley rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Roxley" ;
+    :country "Canada" ;
+    :publishedGame :brass-birmingham .
+
+:ravensburger rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Ravensburger" ;
+    :country "Germany" ;
+    :publishedGame :castles-of-burgundy, :puerto-rico .
+
+:flatout-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Flatout Games" ;
+    :country "USA" ;
+    :publishedGame :cascadia .
+
+:cmon rdf:type owl:NamedIndividual , :Publisher ;
+    :name "CMON" ;
+    :country "Singapore" ;
+    :publishedGame :blood-rage .
+
+:feuerland-spiele rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Feuerland Spiele" ;
+    :country "Germany" ;
+    :publishedGame :ark-nova .
+
+:greater-than-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Greater Than Games" ;
+    :country "USA" ;
+    :publishedGame :spirit-island .
+
+:dire-wolf rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Dire Wolf" ;
+    :country "USA" ;
+    :publishedGame :dune-imperium .
+
+:rio-grande-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Rio Grande Games" ;
+    :country "USA" ;
+    :publishedGame :dominion .
+
+:fantasy-flight-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Fantasy Flight Games" ;
+    :country "USA" ;
+    :publishedGame :twilight-imperium-4 .
+
+:lookout-games rdf:type owl:NamedIndividual , :Publisher ;
+    :name "Lookout Games" ;
+    :country "Germany" ;
+    :publishedGame :patchwork .
+
+:iello rdf:type owl:NamedIndividual , :Publisher ;
+    :name "IELLO" ;
+    :country "France" ;
+    :publishedGame :king-of-tokyo .
+
+:route-building rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Route Building" ;
+    :usedInGame :catan, :ticket-to-ride .
+
+:engine-building rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Engine Building" ;
+    :usedInGame :scythe, :terraforming-mars .
+
+:tile-placement rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Tile Placement" ;
+    :usedInGame :azul, :terraforming-mars, :carcassonne, :catan .
+
+:hand-management rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Hand Management" ;
+    :usedInGame :ticket-to-ride, :terraforming-mars, :gloomhaven .
+
+:grid-movement rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Grid Movement" ;
+    :usedInGame :scythe, :gloomhaven .
+
+:variable-player-powers rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Variable Player Powers" ;
+    :usedInGame :scythe, :terraforming-mars, :gloomhaven .
+
+:cooperative-game rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Cooperative Game" ;
+    :usedInGame :gloomhaven .
+
+:deck-building rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Deck, Bag, and Pool Building" ;
+    :usedInGame :dominion, :dune-imperium, :lost-ruins-of-arnak, :ark-nova .
+
+:worker-placement rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Worker Placement" ;
+    :usedInGame :everdell, :dune-imperium, :lost-ruins-of-arnak .
+
+:card-drafting rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Card Drafting" ;
+    :usedInGame :7-wonders, :wingspan, :blood-rage .
+
+:dice-rolling rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Dice Rolling" ;
+    :usedInGame :catan, :king-of-tokyo, :castles-of-burgundy .
+
+:network-building rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Network and Route Building" ;
+    :usedInGame :brass-birmingham .
+
+:tile-placement rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Tile Placement" ;
+    :usedInGame :cascadia, :patchwork, :castles-of-burgundy .
+
+:variable-player-powers rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Variable Player Powers" ;
+    :usedInGame :root, :spirit-island, :twilight-imperium-4, :pandemic, :blood-rage .
+
+:set-collection rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Set Collection" ;
+    :usedInGame :ticket-to-ride, :azul, :terraforming-mars, :splendor, :wingspan, :pandemic .
+
+:cooperative-game rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Cooperative Game" ;
+    :usedInGame :pandemic, :spirit-island .
+
+:area-majority rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Area Majority / Influence" ;
+    :usedInGame :carcassonne, :scythe, :blood-rage, :root, :twilight-imperium-4 .
+
+:push-your-luck rdf:type owl:NamedIndividual , :Mechanic ;
+    :name "Push Your Luck" ;
+    :usedInGame :codenames, :king-of-tokyo .
+
+:sdj-1995 rdf:type owl:NamedIndividual , :Award ;
+    :name "Spiel des Jahres" ;
+    :year 1995 ;
+    :wonByGame :catan .
+
+:sdj-2001 rdf:type owl:NamedIndividual , :Award ;
+    :name "Spiel des Jahres" ;
+    :year 2001 ;
+    :wonByGame :carcassonne .
+
+:sdj-2004 rdf:type owl:NamedIndividual , :Award ;
+    :name "Spiel des Jahres" ;
+    :year 2004 ;
+    :wonByGame :ticket-to-ride .
+
+:sdj-2018 rdf:type owl:NamedIndividual , :Award ;
+    :name "Spiel des Jahres" ;
+    :year 2018 ;
+    :wonByGame :azul .
+
+:dsp-2017 rdf:type owl:NamedIndividual , :Award ;
+    :name "Deutscher Spiele Preis" ;
+    :year 2017 ;
+    :wonByGame :terraforming-mars .
+
+:gg-2016 rdf:type owl:NamedIndividual , :Award ;
+    :name "Golden Geek Board Game of the Year" ;
+    :year 2016 ;
+    :wonByGame :scythe .
+
+:gg-2017 rdf:type owl:NamedIndividual , :Award ;
+    :name "Golden Geek Board Game of the Year" ;
+    :year 2017 ;
+    :wonByGame :gloomhaven .
+
+:sdj-2009 rdf:type owl:NamedIndividual , :Award ;
+    :name "Spiel des Jahres" ;
+    :year 2009 ;
+    :wonByGame :dominion .
+
+:sdj-2016 rdf:type owl:NamedIndividual , :Award ;
+    :name "Spiel des Jahres" ;
+    :year 2016 ;
+    :wonByGame :codenames .
+
+:sdj-2022 rdf:type owl:NamedIndividual , :Award ;
+    :name "Spiel des Jahres" ;
+    :year 2022 ;
+    :wonByGame :cascadia .
+
+:ksdj-2019 rdf:type owl:NamedIndividual , :Award ;
+    :name "Kennerspiel des Jahres" ;
+    :year 2019 ;
+    :wonByGame :wingspan .
+
+:dsp-2011 rdf:type owl:NamedIndividual , :Award ;
+    :name "Deutscher Spiele Preis" ;
+    :year 2011 ;
+    :wonByGame :7-wonders .
+
+:dsp-2022 rdf:type owl:NamedIndividual , :Award ;
+    :name "Deutscher Spiele Preis" ;
+    :year 2022 ;
+    :wonByGame :ark-nova .
+
+:gg-2013 rdf:type owl:NamedIndividual , :Award ;
+    :name "Golden Geek Board Game of the Year" ;
+    :year 2013 ;
+    :wonByGame :pandemic .
+
+:gg-2018 rdf:type owl:NamedIndividual , :Award ;
+    :name "Golden Geek Board Game of the Year" ;
+    :year 2018 ;
+    :wonByGame :root .
