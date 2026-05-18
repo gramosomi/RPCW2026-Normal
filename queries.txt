@@ -1,0 +1,46 @@
+
+# Query 1: Quais são as personagens presentes na história e a que espécie animal pertencem?
+
+SELECT ?nomePersonagem ?especie
+WHERE {
+  ?personagem rdf:type ?especie .
+  ?especie rdfs:subClassOf :Animal .
+  ?personagem :nome ?nomePersonagem .
+}
+
+
+# Query 2: Que objeto possuía o Corvo no início da história e onde ele estava localizado?
+
+SELECT ?objeto ?localizacao
+WHERE {
+  :IndividuoCorvo :possui ?objeto .
+  :IndividuoCorvo :localizadoEm ?localizacao .
+}
+
+
+# Query 3: Quais são as características ou sentimentos associados à personagem "Raposa"?
+
+SELECT ?caracteristicaOuSentimento ?descricao
+WHERE {
+  { 
+    :IndividuoRaposa :temCaracteristica ?caracteristicaOuSentimento . 
+  }
+  UNION
+  { 
+    :IndividuoRaposa :sente ?caracteristicaOuSentimento . 
+  }
+
+  OPTIONAL { ?caracteristicaOuSentimento :descricao ?descricao . }
+}
+
+
+# Query 4: Que personagem enganou o Corvo? 
+
+SELECT ?personagemQueEnganou ?nome
+WHERE {
+  ?personagemQueEnganou :interageCom :IndividuoCorvo .
+  ?personagemQueEnganou :nome ?nome .
+  
+
+  FILTER(?personagemQueEnganou != :IndividuoCorvo) 
+}

@@ -1,0 +1,184 @@
+@prefix : <http://example.org/fabula#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/fabula#> .
+
+<http://example.org/fabula> rdf:type owl:Ontology ;
+                             rdfs:comment "Ontologia que representa o conhecimento extraído da fábula d'O Corvo e A Raposa." .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/fabula#interageCom
+:interageCom rdf:type owl:ObjectProperty ;
+             rdfs:domain :Personagem ;
+             rdfs:range :Personagem .
+
+
+###  http://example.org/fabula#localizadoEm
+:localizadoEm rdf:type owl:ObjectProperty ;
+              rdfs:domain owl:Thing ;
+              rdfs:range owl:Thing ;
+              rdfs:comment "Indica onde uma entidade está fisicamente localizada." .
+
+
+###  http://example.org/fabula#possui
+:possui rdf:type owl:ObjectProperty ;
+        rdfs:domain :Personagem ;
+        rdfs:range :Objeto ;
+        rdfs:comment "Relação de posse entre uma personagem e um objeto." .
+
+
+###  http://example.org/fabula#sente
+:sente rdf:type owl:ObjectProperty ;
+       rdfs:domain :Personagem ;
+       rdfs:range :Sentimento .
+
+
+###  http://example.org/fabula#temCaracteristica
+:temCaracteristica rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Personagem ;
+                   rdfs:range :Caracteristica .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/fabula#descricao
+:descricao rdf:type owl:DatatypeProperty ;
+           rdfs:domain owl:Thing ;
+           rdfs:range xsd:string .
+
+
+###  http://example.org/fabula#nome
+:nome rdf:type owl:DatatypeProperty ;
+      rdfs:domain :Personagem ;
+      rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/fabula#Alimento
+:Alimento rdf:type owl:Class ;
+          rdfs:subClassOf :Objeto .
+
+
+###  http://example.org/fabula#Animal
+:Animal rdf:type owl:Class ;
+        rdfs:subClassOf :Personagem .
+
+
+###  http://example.org/fabula#Caracteristica
+:Caracteristica rdf:type owl:Class ;
+                rdfs:subClassOf :EstadoPsicologico .
+
+
+###  http://example.org/fabula#Corvo
+:Corvo rdf:type owl:Class ;
+       rdfs:subClassOf :Animal .
+
+
+###  http://example.org/fabula#EstadoPsicologico
+:EstadoPsicologico rdf:type owl:Class .
+
+
+###  http://example.org/fabula#Objeto
+:Objeto rdf:type owl:Class .
+
+
+###  http://example.org/fabula#Personagem
+:Personagem rdf:type owl:Class .
+
+
+###  http://example.org/fabula#Planta
+:Planta rdf:type owl:Class ;
+        rdfs:subClassOf :Objeto .
+
+
+###  http://example.org/fabula#Raposa
+:Raposa rdf:type owl:Class ;
+        rdfs:subClassOf :Animal .
+
+
+###  http://example.org/fabula#Sentimento
+:Sentimento rdf:type owl:Class ;
+            rdfs:subClassOf :EstadoPsicologico .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/fabula#ArvoreAlta
+:ArvoreAlta rdf:type owl:NamedIndividual ,
+                     :Planta ;
+            :descricao "Uma alta árvore no bosque." .
+
+
+###  http://example.org/fabula#Astucia
+:Astucia rdf:type owl:NamedIndividual ,
+                  :Caracteristica ;
+         :descricao "Habilidade de usar artimanhas e enganar." .
+
+
+###  http://example.org/fabula#Confusao
+:Confusao rdf:type owl:NamedIndividual ,
+                   :Sentimento ;
+          :descricao "Falta de clareza mental e atordoamento após a perda." .
+
+
+###  http://example.org/fabula#IndividuoCorvo
+:IndividuoCorvo rdf:type owl:NamedIndividual ,
+                         :Corvo ;
+                :interageCom :IndividuoRaposa ;
+                :localizadoEm :RamoDaArvore ;
+                :possui :Queijo ;
+                :sente :Confusao ,
+                       :Vaidade ,
+                       :Vergonha ;
+                :nome "Mestre Corvo" .
+
+
+###  http://example.org/fabula#IndividuoRaposa
+:IndividuoRaposa rdf:type owl:NamedIndividual ,
+                          :Raposa ;
+                 :interageCom :IndividuoCorvo ;
+                 :localizadoEm :ArvoreAlta ;
+                 :possui :Queijo ;
+                 :temCaracteristica :Astucia ;
+                 :nome "Mestre Raposa" .
+
+
+###  http://example.org/fabula#Queijo
+:Queijo rdf:type owl:NamedIndividual ,
+                 :Alimento ;
+        :descricao "Um apetitoso e delicioso queijo." .
+
+
+###  http://example.org/fabula#RamoDaArvore
+:RamoDaArvore rdf:type owl:NamedIndividual ,
+                       :Objeto ;
+              :localizadoEm :ArvoreAlta ;
+              :descricao "Um ramo onde o corvo se empoleirou." .
+
+
+###  http://example.org/fabula#Vaidade
+:Vaidade rdf:type owl:NamedIndividual ,
+                  :Sentimento ;
+         :descricao "Forte desejo de atrair admiração; orgulho excessivo." .
+
+
+###  http://example.org/fabula#Vergonha
+:Vergonha rdf:type owl:NamedIndividual ,
+                   :Sentimento ;
+          :descricao "Sensação de embaraço por ter sido enganado." .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
